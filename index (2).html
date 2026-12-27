@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepak Mani — Full-stack developer, Kolkata</title>
+<meta name="description" content="Deepak Mani builds web apps and ships them to production. Selected work, live projects from GitHub, and a way to get in touch.">
+<meta name="author" content="Deepak Mani">
+<meta name="theme-color" content="#0A0D0B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deepak Mani — Full-stack developer, Kolkata">
+<meta property="og:description" content="Web apps, shipped. Selected work, live projects and contact.">
+<meta property="og:image" content="https://deepakmani2027.github.io/portfolio-v2/assets/og.jpg">
+<meta property="og:url" content="https://deepakmani2027.github.io/portfolio-v2/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deepak Mani — Full-stack developer, Kolkata">
+<meta name="twitter:description" content="Web apps, shipped. Selected work, live projects and contact.">
+<meta name="twitter:image" content="https://deepakmani2027.github.io/portfolio-v2/assets/og.jpg">
+
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Deepak Mani, back to top">
+      <span class="brand__mark" aria-hidden="true">DM</span>
+      <span class="brand__name">Deepak Mani</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#card">Card</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn--ghost nav__cta" href="#contact">Get in touch</a>
+  </div>
+  <div class="nav__progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow reveal">
+          <span class="dot" aria-hidden="true"></span>
+          Full-stack developer — Kolkata, India
+        </p>
+        <h1 class="hero__title reveal" data-delay="1">
+          Deepak <em>Mani</em>
+        </h1>
+        <p class="hero__lede reveal" data-delay="2">
+          I build web apps and ship them to production. TypeScript mostly,
+          Python when the backend needs muscle.
+        </p>
+        <div class="hero__actions reveal" data-delay="3">
+          <a class="btn btn--solid" href="#work">
+            See the work
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg>
+          </a>
+          <a class="btn btn--line" href="https://github.com/deepakmani2027" target="_blank" rel="noopener">
+            GitHub
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+          </a>
+        </div>
+        <ul class="hero__facts reveal" data-delay="4">
+          <li><strong>SIH 2025</strong><span>Finalist, waitlist</span></li>
+          <li><strong>Hack-Heritage&nbsp;'25</strong><span>Winner</span></li>
+          <li><strong>Heritage Institute of Technology</strong><span>Kolkata</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__media reveal" data-delay="2">
+        <figure class="portrait">
+          <div class="portrait__frame">
+            <span class="portrait__blur" aria-hidden="true"></span>
+            <img class="portrait__img" src="assets/portrait.jpg" width="900" height="1186"
+                 alt="Deepak Mani standing in a purple shirt and black trousers, outdoors at Heritage Institute of Technology, Kolkata"
+                 fetchpriority="high" decoding="async">
+          </div>
+          <figcaption class="portrait__tag">
+            <span class="portrait__tag-k">Currently</span>
+            <span class="portrait__tag-v">Building &amp; shipping web apps</span>
+          </figcaption>
+          <p class="portrait__plate"><span>Kolkata · India</span><span>2026</span></p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>SIH 2025 Finalist <i>✳</i> Hack-Heritage '25 Winner <i>✳</i> Icebreaker 5 Winner <i>✳</i> Full-stack <i>✳</i> Kolkata, India <i>✳</i></span>
+        <span>SIH 2025 Finalist <i>✳</i> Hack-Heritage '25 Winner <i>✳</i> Icebreaker 5 Winner <i>✳</i> Full-stack <i>✳</i> Kolkata, India <i>✳</i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Work ─────────────────────────────────────────────── -->
+  <section class="section work" id="work">
+    <div class="wrap">
+      <header class="section__head">
+        <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Selected work</p>
+        <h2 class="section__title reveal" data-delay="1">
+          Things I've built, <em>live</em> on the web
+        </h2>
+        <p class="section__lede reveal" data-delay="2">
+          Every card below is a real deployment. Tap through and use it — the
+          code for each one is on GitHub.
+        </p>
+      </header>
+
+      <div class="projects">
+
+        <article class="project project--wide reveal">
+          <a class="project__media" href="https://dharma-tech.vercel.app" target="_blank" rel="noopener" aria-label="Open DharmaTech live site">
+            <img src="assets/shots/dharmatech.jpg" width="1100" height="626" loading="lazy" decoding="async"
+                 alt="DharmaTech landing page: a monastery courtyard at dusk with the headline 'Sacred Journeys, Seamlessly Connected'">
+            <span class="project__pill">Live</span>
+          </a>
+          <div class="project__body">
+            <div class="project__top">
+              <h3><a href="https://dharma-tech.vercel.app" target="_blank" rel="noopener">DharmaTech</a></h3>
+              <span class="project__lang">TypeScript</span>
+            </div>
+            <p class="project__desc">
+              A tourism and heritage platform for Sikkim's monasteries —
+              virtual tours, a digital archive and an interactive map.
+            </p>
+            <div class="project__links">
+              <a href="https://dharma-tech.vercel.app" target="_blank" rel="noopener">Live site
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+              <a href="https://github.com/deepakmani2027/sikkim-monastery" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-delay="1">
+          <a class="project__media" href="https://inventory-system-hitk.vercel.app" target="_blank" rel="noopener" aria-label="Open InventoryPro live site">
+            <img src="assets/shots/inventory.jpg" width="1100" height="626" loading="lazy" decoding="async"
+                 alt="InventoryPro landing page with the headline 'Run stock, billing, and team performance from one command center'">
+            <span class="project__pill">Live</span>
+          </a>
+          <div class="project__body">
+            <div class="project__top">
+              <h3><a href="https://inventory-system-hitk.vercel.app" target="_blank" rel="noopener">InventoryPro</a></h3>
+              <span class="project__lang">TypeScript</span>
+            </div>
+            <p class="project__desc">
+              Stock, billing and team performance in one place — separate admin,
+              sales and inventory roles, with dashboards that stay in sync.
+            </p>
+            <div class="project__links">
+              <a href="https://inventory-system-hitk.vercel.app" target="_blank" rel="noopener">Live site
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+              <a href="https://github.com/deepakmani2027/Inventory-system" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <a class="project__media" href="https://cloud-hitk.vercel.app" target="_blank" rel="noopener" aria-label="Open the Cloud Computing Study Hub live site">
+            <img src="assets/shots/cloud.jpg" width="1100" height="626" loading="lazy" decoding="async"
+                 alt="Cloud Computing Study Hub showing four modules and 101 questions">
+            <span class="project__pill">Live</span>
+          </a>
+          <div class="project__body">
+            <div class="project__top">
+              <h3><a href="https://cloud-hitk.vercel.app" target="_blank" rel="noopener">Cloud Computing Study Hub</a></h3>
+              <span class="project__lang">TypeScript</span>
+            </div>
+            <p class="project__desc">
+              A publish-ready question bank for cloud computing: four modules,
+              101 questions, search, and progress that keeps up as you work
+              through them.
+            </p>
+            <div class="project__links">
+              <a href="https://cloud-hitk.vercel.app" target="_blank" rel="noopener">Live site
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+              <a href="https://github.com/deepakmani2027/cloud" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal" data-delay="1">
+          <a class="project__media" href="https://deepakmani2027.github.io/portfolio-3d/" target="_blank" rel="noopener" aria-label="Open the 3D portfolio live site">
+            <img src="assets/shots/portfolio3d.jpg" width="1100" height="626" loading="lazy" decoding="async"
+                 alt="A dark 3D night city with a web-slinging figure and the title 'Deepak Mani' in large type">
+            <span class="project__pill">Live</span>
+          </a>
+          <div class="project__body">
+            <div class="project__top">
+              <h3><a href="https://deepakmani2027.github.io/portfolio-3d/" target="_blank" rel="noopener">3D Portfolio</a></h3>
+              <span class="project__lang">Three.js</span>
+            </div>
+            <p class="project__desc">
+              A hand-built Three.js scene where the page scroll drives a figure
+              swinging through a night city — arcs, web lines and camera all
+              follow your scroll position.
+            </p>
+            <div class="project__links">
+              <a href="https://deepakmani2027.github.io/portfolio-3d/" target="_blank" rel="noopener">Live site
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+              <a href="https://github.com/deepakmani2027/portfolio-3d" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project project--row reveal">
+          <a class="project__media" href="https://calender-livid-seven.vercel.app" target="_blank" rel="noopener" aria-label="Open the Wall Calendar live site">
+            <img src="assets/shots/calendar.jpg" width="1100" height="626" loading="lazy" decoding="async"
+                 alt="Wall Calendar interface: a month grid beside a planning and notes panel">
+            <span class="project__pill">Live</span>
+          </a>
+          <div class="project__body">
+            <div class="project__top">
+              <h3><a href="https://calender-livid-seven.vercel.app" target="_blank" rel="noopener">Wall Calendar</a></h3>
+              <span class="project__lang">TypeScript</span>
+            </div>
+            <p class="project__desc">
+              The wall calendar, rebuilt for the browser: month grid, a notes
+              panel for the month, and a dark theme. Built as a front-end
+              exercise in layout and state.
+            </p>
+            <div class="project__links">
+              <a href="https://calender-livid-seven.vercel.app" target="_blank" rel="noopener">Live site
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>
+              <a href="https://github.com/deepakmani2027/calender" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="more reveal">
+        <h3 class="more__title">Also on GitHub</h3>
+        <ul class="more__list">
+          <li><a href="https://tic-toc-toe-hitk.vercel.app" target="_blank" rel="noopener">Tic Tac Toe</a><span>CSS · game</span></li>
+          <li><a href="https://to-do-list-hitk.vercel.app" target="_blank" rel="noopener">To-Do List</a><span>CSS · app</span></li>
+          <li><a href="https://github.com/deepakmani2027/swiggy" target="_blank" rel="noopener">Swiggy clone</a><span>JavaScript</span></li>
+          <li><a href="https://github.com/deepakmani2027/Quote-Generator" target="_blank" rel="noopener">Quote Generator</a><span>JavaScript</span></li>
+          <li><a href="https://github.com/deepakmani2027/bmi-calculator" target="_blank" rel="noopener">BMI Calculator</a><span>JavaScript</span></li>
+          <li><a href="https://github.com/deepakmani2027/DSA" target="_blank" rel="noopener">DSA</a><span>C++ · practice</span></li>
+          <li><a href="https://github.com/deepakmani2027/backend" target="_blank" rel="noopener">backend</a><span>Python</span></li>
+          <li><a href="https://github.com/deepakmani2027?tab=repositories" target="_blank" rel="noopener">All 26 repositories</a><span>GitHub</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Card ─────────────────────────────────────────────── -->
+  <section class="section card-section" id="card">
+    <div class="wrap card-section__grid">
+      <div class="card-section__copy">
+        <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>The card</p>
+        <h2 class="section__title reveal" data-delay="1">My business card, <em>in 3D</em></h2>
+        <p class="section__lede reveal" data-delay="2">
+          Drag it anywhere — a finger on your phone, the cursor on a laptop — and
+          it turns in your hand. Let go and it settles on a face; the back is how
+          to reach me.
+        </p>
+        <ul class="card-section__notes reveal" data-delay="3">
+          <li>Heritage Institute of Technology, Kolkata</li>
+          <li>SIH 2025 finalist — waitlisted</li>
+          <li>Hack-Heritage '25 winner · Icebreaker 5 winner</li>
+        </ul>
+      </div>
+
+      <div class="tilt-wrap reveal" data-delay="2">
+        <div class="tilt" id="tilt">
+          <button class="tilt__card" id="cardBtn" type="button" aria-pressed="false"
+                  aria-label="Deepak Mani's card. Activate to flip it over and see contact details.">
+            <span class="tilt__face tilt__face--front">
+              <span class="tilt__glare" aria-hidden="true"></span>
+              <span class="tilt__dots" aria-hidden="true"></span>
+              <span class="tilt__circle" aria-hidden="true"></span>
+              <span class="tilt__avatar" data-depth="26">
+                <img src="assets/avatar.jpg" width="480" height="480" loading="lazy" decoding="async" alt="">
+              </span>
+              <span class="tilt__name" data-depth="16">Deepak Mani</span>
+              <span class="tilt__line" data-depth="10">SIH 2025 (Finalist, waitlist)</span>
+              <span class="tilt__line tilt__line--strong" data-depth="8">Hack-Heritage '25 Winner · Icebreaker 5 Winner</span>
+              <span class="tilt__school" data-depth="6">Heritage Institute of Technology · Kolkata</span>
+              <span class="tilt__foot" data-depth="4">
+                <span class="tilt__handle">github.com/deepakmani2027</span>
+                <span class="tilt__hint">Drag to spin ↻</span>
+              </span>
+            </span>
+            <span class="tilt__face tilt__face--back">
+              <span class="tilt__back-glow" aria-hidden="true"></span>
+              <span class="tilt__back-kicker">Let's build something</span>
+              <span class="tilt__back-mail">deepakmani664@gmail.com</span>
+              <span class="tilt__back-row">
+                <span class="tilt__back-chip">Kolkata, India</span>
+                <span class="tilt__back-chip">SIH 2025 Finalist</span>
+              </span>
+              <span class="tilt__back-hint">Drag to spin ↺</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ────────────────────────────────────────────── -->
+  <section class="section about" id="about">
+    <div class="wrap about__grid">
+      <div class="about__copy">
+        <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>About</p>
+        <h2 class="section__title reveal" data-delay="1">
+          Student, builder, <em>shipper</em>
+        </h2>
+        <div class="about__text reveal" data-delay="2">
+          <p>
+            I'm Deepak, a developer from Kolkata. I study at Heritage Institute
+            of Technology and spend most of my time building web apps — from the
+            first layout to the deployed URL.
+          </p>
+          <p>
+            My work sits mostly in TypeScript and React on the front end, with
+            Python when something needs a server. I like interfaces that feel
+            fast and obvious, and I'd rather ship something real than polish a
+            mockup.
+          </p>
+          <p>
+            Away from the keyboard I competed at Smart India Hackathon 2025
+            (finalist, waitlisted) and won Hack-Heritage '25 and Icebreaker 5.
+          </p>
+        </div>
+      </div>
+
+      <aside class="about__side">
+        <div class="panel reveal" data-delay="1">
+          <h3 class="panel__title">What I work with</h3>
+          <ul class="stack">
+            <li>TypeScript</li><li>React</li><li>JavaScript</li>
+            <li>Python</li><li>C++</li><li>HTML &amp; CSS</li><li>Three.js</li>
+          </ul>
+        </div>
+        <div class="panel reveal" data-delay="2">
+          <h3 class="panel__title">Currently</h3>
+          <dl class="facts">
+            <div><dt>Studying</dt><dd>Heritage Institute of Technology, Kolkata</dd></div>
+            <div><dt>Building</dt><dd>Web apps, end to end</dd></div>
+            <div><dt>Based in</dt><dd>Kolkata, India</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── Contact ──────────────────────────────────────────── -->
+  <section class="section contact" id="contact">
+    <div class="wrap contact__inner">
+      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Contact</p>
+      <h2 class="contact__title reveal" data-delay="1">
+        Have something worth <em>building?</em>
+      </h2>
+      <p class="contact__lede reveal" data-delay="2">
+        Email is the fastest way to reach me. I read everything and reply to
+        anything real.
+      </p>
+      <div class="contact__actions reveal" data-delay="3">
+        <a class="btn btn--solid btn--lg" href="mailto:deepakmani664@gmail.com">deepakmani664@gmail.com</a>
+        <button class="btn btn--line btn--lg" id="copyBtn" type="button" data-mail="deepakmani664@gmail.com">
+          <span id="copyLabel">Copy address</span>
+        </button>
+      </div>
+      <div class="contact__links reveal" data-delay="4">
+        <a href="https://github.com/deepakmani2027" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://deepakmani2027.github.io/portfolio-3d/" target="_blank" rel="noopener">3D portfolio <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <span>© <span id="year">2026</span> Deepak Mani</span>
+    <span class="foot__mid">Kolkata, India</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
