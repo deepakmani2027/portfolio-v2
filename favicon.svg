@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Deepak Mani">
+  <rect width="64" height="64" rx="15" fill="#CBF24C"/>
+  <path d="M18 16h13.5a16 16 0 0 1 0 32H18a2 2 0 0 1-2-2V18a2 2 0 0 1 2-2zm7 9v14h6.5a7 7 0 0 0 0-14H25z" fill="#0A0D0B"/>
+  <circle cx="48" cy="42" r="3.4" fill="#0E3B2E"/>
+</svg>
