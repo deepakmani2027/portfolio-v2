@@ -219,28 +219,46 @@ button{font:inherit;color:inherit}
   pointer-events:none;
 }
 .portrait{margin:0;position:relative}
+.portrait::before{
+  content:"";position:absolute;z-index:-1;inset:-7% -6%;
+  border-radius:60px;
+  background:url("assets/portrait.jpg") center 32%/cover no-repeat;
+  filter:blur(46px) saturate(.85) brightness(.45);
+  opacity:.6;
+  transform:scale(1.04);
+  pointer-events:none;
+}
 .portrait__frame{
   position:relative;
-  border-radius:26px;
+  border-radius:30px;
   overflow:hidden;
   aspect-ratio:1080/1423;
   background:var(--ink-3);
   box-shadow:0 50px 92px -46px rgba(0,0,0,.95);
   transform:translateZ(0);
 }
+.portrait__blur{
+  position:absolute;z-index:0;inset:-16%;
+  background:url("assets/portrait.jpg") center 32%/cover no-repeat;
+  filter:blur(34px) saturate(.8) brightness(.42);
+  transform:scale(1.2);
+  pointer-events:none;
+}
 .portrait__frame::after{
-  content:"";position:absolute;inset:0;border-radius:26px;
-  border:1px solid rgba(243,240,231,.18);
+  content:"";position:absolute;inset:0;z-index:2;border-radius:30px;
   background:
-    radial-gradient(125% 105% at 50% 38%,rgba(10,13,11,0) 52%,rgba(10,13,11,.34) 100%),
-    linear-gradient(180deg,rgba(10,13,11,0) 64%,rgba(10,13,11,.68));
+    radial-gradient(124% 106% at 50% 38%,rgba(10,13,11,0) 62%,rgba(10,13,11,.26) 100%),
+    linear-gradient(180deg,rgba(10,13,11,0) 72%,rgba(10,13,11,.5));
   pointer-events:none;
 }
 .portrait__frame img{
+  position:relative;z-index:1;
   display:block;width:100%;height:100%;
   object-fit:cover;object-position:50% 50%;
   filter:saturate(.94) contrast(1.05);
   transition:transform 1.2s var(--ease);
+  -webkit-mask-image:radial-gradient(126% 120% at 50% 50%,#000 93%,rgba(0,0,0,0) 100%);
+  mask-image:radial-gradient(126% 120% at 50% 50%,#000 93%,rgba(0,0,0,0) 100%);
 }
 .portrait:hover .portrait__frame img{transform:scale(1.025)}
 .portrait__tag{
@@ -403,8 +421,12 @@ button{font:inherit;color:inherit}
   transform-style:preserve-3d;
   transition:transform .7s var(--ease);
   -webkit-tap-highlight-color:transparent;
+  touch-action:pan-y;
+  -webkit-user-select:none;user-select:none;
+  cursor:grab;
 }
 .tilt__card.is-flipped{transform:rotateY(180deg)}
+.tilt__card:active{cursor:grabbing}
 .tilt__face{
   position:absolute;inset:0;
   border-radius:26px;

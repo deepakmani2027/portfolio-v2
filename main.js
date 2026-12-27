@@ -74,7 +74,7 @@
     });
   }
 
-  /* ── 3D card: tilt, glare, flip ──────────────────────── */
+  /* ── 3D card: tilt, glare, drag-to-spin, flip ────────── */
   var wrap = document.querySelector('.tilt-wrap');
   var tilt = document.getElementById('tilt');
   var card = document.getElementById('cardBtn');
@@ -82,6 +82,9 @@
   if (wrap && tilt && card) {
     var layers = card.querySelectorAll('[data-depth]');
     var targetX = 0, targetY = 0, currentX = 0, currentY = 0, rafId = null;
+    var flipped = false;
+    var dragging = false, dragStartX = 0, dragStartY = 0, dragBase = 0, dragAngle = 0;
+    var dragMoved = false, dragPointer = null;
 
     function applyTilt() {
       currentX += (targetX - currentX) * 0.12;
@@ -103,6 +106,7 @@
     }
 
     function setFromPointer(event) {
+      if (dragging) return;
       var rect = wrap.getBoundingClientRect();
       var px = (event.clientX - rect.left) / rect.width - 0.5;
       var py = (event.clientY - rect.top) / rect.height - 0.5;
@@ -119,53 +123,81 @@
       startTilt();
     }
 
+    function setFlipped(next) {
+      flipped = !!next;
+      card.classList.toggle('is-flipped', flipped);
+      card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      card.setAttribute('aria-label', flipped
+        ? 'Card back: email deepakmani664@gmail.com. Drag it, or activate, to turn it over.'
+        : "Deepak Mani's card. Drag it anywhere to spin it, or activate to flip it over.");
+      if (!flipped) resetTilt();
+    }
+
+    function clearDragTransform() {
+      card.style.transition = '';
+      card.style.transform = '';
+    }
+
     if (!reduceMotion) {
       wrap.addEventListener('pointermove', function (event) {
         if (event.pointerType === 'touch') return; // let scrolling win on touch
         setFromPointer(event);
       }, { passive: true });
-      wrap.addEventListener('pointerleave', resetTilt);
-      wrap.addEventListener('pointercancel', resetTilt);
-
-      /* touch: a drag tilts it, a tap still flips it */
-      var touchStartX = 0, touchStartY = 0, touchMoved = false;
-      wrap.addEventListener('pointerdown', function (event) {
-        if (event.pointerType !== 'touch') return;
-        touchStartX = event.clientX;
-        touchStartY = event.clientY;
-        touchMoved = false;
-      }, { passive: true });
-      wrap.addEventListener('pointermove', function (event) {
-        if (event.pointerType !== 'touch') return;
-        var dx = event.clientX - touchStartX;
-        var dy = event.clientY - touchStartY;
-        if (Math.abs(dx) > 8 || Math.abs(dy) > 8) touchMoved = true;
-        if (Math.abs(dx) > 24) {
-          targetX = Math.max(-0.5, Math.min(0.5, dx / 220));
-          targetY = Math.max(-0.5, Math.min(0.5, dy / 220));
-          startTilt();
-        }
-      }, { passive: true });
-      wrap.addEventListener('pointerup', function (event) {
-        if (event.pointerType !== 'touch') return;
-        if (touchMoved) resetTilt();
-      }, { passive: true });
+      wrap.addEventListener('pointerleave', function () { if (!dragging) resetTilt(); });
+      wrap.addEventListener('pointercancel', function () { if (!dragging) resetTilt(); });
     }
 
-    function toggleCard() {
-      var flipped = card.classList.toggle('is-flipped');
-      card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
-      card.setAttribute('aria-label', flipped
-        ? 'Card back: email deepakmani664@gmail.com. Activate to flip back.'
-        : "Deepak Mani's card. Activate to flip it over and see contact details.");
-      if (!flipped) resetTilt();
+    /* drag anywhere on the card: it follows the finger, then settles on a face */
+    card.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      dragging = true;
+      dragMoved = false;
+      dragPointer = event.pointerId;
+      dragStartX = event.clientX;
+      dragStartY = event.clientY;
+      dragBase = flipped ? 180 : 0;
+      dragAngle = dragBase;
+      card.style.transition = 'none';
+      try { card.setPointerCapture(event.pointerId); } catch (e) {}
+    });
+
+    card.addEventListener('pointermove', function (event) {
+      if (!dragging || event.pointerId !== dragPointer) return;
+      var dx = event.clientX - dragStartX;
+      var dy = event.clientY - dragStartY;
+      if (!dragMoved && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) dragMoved = true;
+      dragAngle = dragBase + dx * 0.55;
+      card.style.transform = 'rotateY(' + dragAngle.toFixed(2) + 'deg)';
+    });
+
+    function endDrag(event) {
+      if (!dragging || (event && event.pointerId !== dragPointer)) return;
+      dragging = false;
+      var delta = dragAngle - dragBase;
+      var next = Math.abs(delta) > 55 ? !flipped : flipped;
+      clearDragTransform();
+      setFlipped(next);
+      dragPointer = null;
     }
 
-    card.addEventListener('click', toggleCard);
+    card.addEventListener('pointerup', endDrag);
+    card.addEventListener('pointercancel', function (event) {
+      if (!dragging || (event && event.pointerId !== dragPointer)) return;
+      dragging = false;
+      dragPointer = null;
+      clearDragTransform();
+      setFlipped(flipped);
+    });
+
+    card.addEventListener('click', function () {
+      if (dragMoved) { dragMoved = false; return; } /* the drag already turned it */
+      setFlipped(!flipped);
+    });
+
     card.addEventListener('keydown', function (event) {
       if (event.key === ' ' || event.key === 'Enter') {
         event.preventDefault();
-        toggleCard();
+        setFlipped(!flipped);
       }
     });
   }
